@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>product</title>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script src="assets/js/api.js"></script>
+</head>
+
+<body>
+    <ion-app>
+        <!-- header -->
+        <ion-header mode="md" class="top-header-wrap ion-no-border fixed">
+            <ion-toolbar class="toolbar-wrap clear">
+                <ion-buttons slot="start">
+                    <ion-button class="header-btn back-btn">
+                        <img src="assets/icon/white-back-arrow-icon.svg">
+                    </ion-button>
+                </ion-buttons>
+                </ion-searchbar>
+                <ion-buttons slot="primary" class="icon-btn">
+                    <ion-button id="open-view-cart-modal">
+                        <ion-badge class="noti-count">0</ion-badge>
+                        <img src="assets/icon/cart-icon.svg" alt="" class="icon-size">
+                    </ion-button>
+                    <ion-button>
+                        <ion-badge class="noti-count">99</ion-badge>
+                        <img src="assets/icon/message-icon.svg" alt="" class="icon-size message">
+                    </ion-button>
+                </ion-buttons>
+            </ion-toolbar>
+            <!-- order purchase noti -->
+            <!--
+            <div class="pd-noti-float">
+                <span class="noti-text"><img src="assets/icon/mini-noti-icon.svg"> This product was last placed 2 minutes ago from Nonthaburi</span>
+            </div>
+            -->
+        </ion-header>
+        <!-- mid content -->
+        <ion-content class="main-content-pd" fullscreen>
+            <!-- top detail section -->
+            <div class="pd-top-sec-wrap">
+                <div class="slider-item pd-image-slider">
+                    <!--
+                    <ion-buttons class="slide-btn-left">
+                        <img src="assets/icon/swipe-arrow-left.svg">
+                    </ion-buttons>
+                    <ion-buttons class="slide-btn-right">
+                        <img src="assets/icon/swipe-arrow-right.svg">
+                    </ion-buttons>
+                    -->
+                    <div class="product-label">
+                        <span>5lb</span>
+                    </div>
+                    <div class="slide-count">
+                        <span>1/50</span>
+                    </div>
+                    <div class="swiper-wrapper pd-image-slide">
+                        <div class="swiper-slide">
+                            <ion-img src="assets/img/place-holder0.png" class="slides-product-image"></ion-img>
+                        </div>
+                        <div class="swiper-slide">
+                            <ion-img src="assets/img/place-holder0-1.png" class="slides-product-image"></ion-img>
+                        </div>
+                        <div class="swiper-slide">
+                            <ion-img src="assets/img/place-holder0-2.png" class="slides-product-image"></ion-img>
+                        </div>
+                    </div>
+                    <div class="tier-level">
+                        <span class="sub-text">Your Tier</span>
+                        <span class="main-text">
+                            <img src="assets/icon/dumbbell-icon.svg">
+                          Pro Member
+                        </span>
+                    </div>
+                </div>
+                <!-- flash -->
+                <div class="pd-flash-wrap">
+                    <span class="flash-header">Flash Sale</span>
+                    <span class="timer">
+                        <ul>
+                            <li>00</li> :
+                            <li>12</li> :
+                            <li>24</li>
+                        </ul>
+                    </span>
+                </div>
+                <!-- product heading info -->
+                <div class="product-heading-wrap">
+                    <div class="product-title">Baam 100% My Whey</div>
+                    <div class="rp-content">
+                        <ion-buttons class="rate">
+                            <label>★★★★★</label><span class="review-count">(200 Reviews)</span>
+                        </ion-buttons>
+                        <span class="points">500</span>
+                    </div>
+                    <div class="pricing-content">
+                        <div class="price-w">
+                            <div class="sub-text">Price</div>
+                            <div class="price-d">฿1,800<span class="price-o">฿2,000</span></div>
+                        </div>
+                        <div class="price-w border-left">
+                            <div class="sub-text">Your Price<ion-icon name="alert-circle-outline"></ion-icon></div>
+                            <div class="price-d">฿1,600</div>
+                            <!--
+                            <div class="sub-text">Next Tier<ion-icon name="alert-circle-outline"></ion-icon></div>
+                            <div class="price-nt">฿1,600</div>
+                            -->
+                        </div>
+                    </div>
+                    <ion-buttons class="pd-size-slider-tab">
+                        <ion-button class="size-sub-btn inactive"><ion-icon name="chevron-back-circle-outline"></ion-icon></ion-button>
+                        <ion-button class="size-sub-btn active">Sample</ion-button>
+                        <ion-button class="size-sub-btn inactive">250g</ion-button>
+                        <ion-button class="size-sub-btn inactive">2lb</ion-button>
+                        <ion-button class="size-sub-btn inactive">5lb</ion-button>
+                        <ion-button class="size-sub-btn inactive">10lb</ion-button>
+                        <ion-button class="size-sub-btn inactive">12lb</ion-button>
+                    </ion-buttons>
+                    <ion-buttons class="supp-btn-wrap">
+                        <ion-button class="supp-btn">View Supplement Fact</ion-button>
+                    </ion-buttons>
+                </div>
+            </div>
+            <div class="line-break"></div>
+            <!-- mid detail section -->
+            <div class="pd-mid-sec-wrap">
+                <!-- navigation bar --> <!-- this nav section is fixed once scroll to top -->
+                <ion-toolbar mode="md" class="pd-mid-nav-wrap">
+                    <ion-segment scrollable class="pd-slider-tab" value="1">
+                        <ion-segment-button class="pd-tab-btn" value="1">
+                            <ion-label class="border-right">Overview</ion-label>
+                        </ion-segment-button>
+                        <ion-segment-button class="pd-tab-btn" value="2">
+                            <ion-label class="border-right">Benefit</ion-label>
+                        </ion-segment-button>
+                        <ion-segment-button class="pd-tab-btn" value="3">
+                            <ion-label class="border-right">Direction</ion-label>
+                        </ion-segment-button>
+                        <ion-segment-button class="pd-tab-btn" value="4">
+                            <ion-label class="border-right">Storage Method</ion-label>
+                        </ion-segment-button>
+                        <ion-segment-button class="pd-tab-btn" value="5">
+                            <ion-label class="border-right">Cautions</ion-label>
+                        </ion-segment-button>
+                        <ion-segment-button class="pd-tab-btn" value="6">
+                            <ion-label class="border-right">Q & A</ion-label>
+                        </ion-segment-button>
+                    </ion-segment>
+                </ion-toolbar>
+                <!-- content slider -->
+                <div class="slider-item pd-content-slider">
+                    <div class="swiper-wrapper content-slide">
+                        <!-- overview -->
+                        <div class="swiper-slide pd-overview">
+                            <h4>Whey Protein</h4>
+                                <div class="rate">
+                                    <span class="text">เพิ่มกล้ามเนื้อ</span>
+                                    <span class="fill-dot"></span>
+                                    <span class="fill-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                </div>
+                                <div class="rate">
+                                    <span class="text">ลดไขมัน</span>
+                                    <span class="fill-dot"></span>
+                                    <span class="fill-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                </div>
+                                <div class="rate">
+                                    <span class="text">เพิ่มน้ำหนัก</span>
+                                    <span class="fill-dot"></span>
+                                    <span class="fill-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                </div>
+                                <div class="rate">
+                                    <span class="text">ฟื้นฟูกล้ามเนื้อ</span>
+                                    <span class="fill-dot"></span>
+                                    <span class="fill-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                </div>
+                                <div class="rate">
+                                    <span class="text">ความเร็วในการดูดซึม</span>
+                                    <span class="fill-dot"></span>
+                                    <span class="fill-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                    <span class="empty-dot"></span>
+                                </div>
+                            <p>** เป็นเพียงการประเมิณเพื่อสะท้อน สรรพคุณสินค้าเท่านั้น ไม่ได้เปรียนเทียบระหว่างสินค้า</p>
+                            <p><strong>BAAM!! MY WHEY </strong>เป็นเวย์ที่มีส่วนผสมของ Whey protein Concentrate เป็นหลัก (95%+)
+                              ที่มีความคุ้มค่าด้านราคาสูง และสามารถให้ผลได้จริง ตอบโจทย์ได้ทุกเป้าหมาย ไม่ว่าจะเพิ่มกล้ามเนื้อ หรือลดไขมัน
+                              สามารถใช้ได้ทั้งผู้ชาย และผู้หญิง BAAM!! MY WHEY จึงเหมาะสำหรับเป็นเวย์ถุงแรกของทุกคน
+                            </p>
+                            <ul>
+                                <li>โปรตีนดูดซึมไว 25 g. / ช้อน</li>
+                                <li>พลังงาน 140 Kcal. (ไขมัน 2 กรัม, คาร์โบไฮเดรท 4 กรัม)</li>
+                                <li>ให้ BCAA ~5.5 g. , Glutamine ~4 g.</li>
+                                <li>ช่วยซ่อมแซม ฟื้นฟู และ เสริมสร้างมวลกล้ามเนื้อ</li>
+                                <li>มีส่วนช่วยลดความอยากอาหาร และของหวานได้</li>
+                                <li>ไม่มีการใส่น้ำตาล (ใช้สารให้ความหวานทดแทน)</li>
+                                <li>ไม่มีสารอันตราย และ สารต้องห้ามทางกีฬา</li>
+                                <li>เวย์โปรตีน จาก USA นำเข้า และ ตรวจคุณภาพ โดย FITWHEY</li>
+                            </ul>
+                        </div>
+                        <!-- benefit -->
+                        <div class="swiper-slide pd-benefit">
+                            <h4>เวย์โปรตีน โปรตีน สกัดจากนมวัวธรรมชาติ</h4>
+                            <p>แหล่งโปรตีนคุณภาพสูง ตัวเลือกที่ดีอันดับต้นๆ ด้วยความสะดวก และความบริสุทธิ์ของโปรตีนที่สูง ได้โปรตีนเน้นๆ
+                              โดยไม่ต้องรับพลังงาน ส่วนเกินจากไขมัน หรือแป้งที่จะมาพร้อมอาหารปกติ แถมยังสามารถย่อย และดูดซึมได้ไว
+                              ไม่เป็นภาระของกระเพาะอาหาร จึงเป็นอาหารเสริมตัวสำคัญสำหรับทุกเป้าหมาย ไม่ว่าจะสร้างกล้ามเนื้อ ลดไขมัน เพิ่มน้ำหนัก
+                              หรือ จะทานเพื่อสุขภาพ เสริมโปรตีนให้เพียงพอ เวย์โปรตีนก็ตอบได้ทุกโจทย์
+                            </p>
+                            <h4>ประโยชน์ของเวย์โปรตีน</h4>
+                            <h5>ซ่อมแซม และ สร้างกล้ามเนื้อ</h5>
+                            <p>เวย์โปรตีน โปรตีนล้วนๆ ที่อุดมไปด้วย BCAA ที่เป็นกรดอะมิโนที่จำเป็น ที่เรียกว่าเป็นกุญแจสำคัญในการจุดชนวนการ
+                              สร้างกล้ามเนื้อของร่างกาย และมีกรดอะมิโนอื่นๆ รวมกว่า 19 ชนิด ที่เป็นสารอาหารสำคัญสำหรับร่างกาย ช่วยทำให้ร่างกาย
+                              ฟื้นฟูกล้ามเนื้อได้ไวขึ้น และสร้างมวลกล้ามเนื้อที่มากขึ้น
+                            </p>
+                            <p>(ปริมาณโปรตีนรวม (จากทุกๆแหล่ง) ที่ควรได้รับต่อวัน เพื่อการสร้างหล้ามเนื้อได้เต็มที่ แนะนำอยู่ที่ ประมาณ
+                              1.5 - 2 กรัม / น้ำหนักตัว 1 กิโลกรัม ขึ้นไป)
+                            </p>
+                            <h5>ร่างกายสามารถนำไปใช้ได้เต็มเม็ดเต็มหน่วย</h5>
+                            <p>
+                              เวย์โปรตีน เป็นโปรตีนกลุ่มที่ร่างกายสามารถนำไปใช้ได้ดีที่สุด ถ้าเราลองเทียบจากค่าง่ายๆ ที่เรารู้จักกันอย่างค่า BV
+                              (Biological Value)[1] อกไก่มีคะแนนอยู่ที่ 79, ไข่ไก่ ได้คะแนน 100 ส่วน เวย์โปรตีน มีคะแนนอยู่ที่ 104 หรือ ค่าที่เจาะจงขึ้น
+                              อย่างค่า DIAAS (Digestible Indispensable Amino Acid Scores)[2] อกไก่มีคะแนนอยู่ที่ 1 (1.08), ไข่ไก่ ได้ 1 (1.13)
+                              และ เวย์โปรตีน ได้ 1 (1.07) คะแนน จะเห็นว่า เวย์โปรตีน นั้น อยู่ในกลุ่มโปรตีนที่มีคุณภาพสูงที่สุด ไม่ต่างจาก ไก่ และไข่เลย
+                            </p>
+                            <ul>
+                                <li>ค่า Biological Value (BV) คือ ค่าพื้นฐานเพื่อบอกคุณภาพของโปรตีน โดยเทียบระหว่าง โปรตีนที่ได้รับ กับ ที่ร่างกายนำไปใช้ได้</li>
+                                <li>ค่า Digestible Indispensable Amino Acid Scores (DIASS) คือ ค่าที่ใช้บอกคุณภาพของโปรตีนที่แม่นยำขึ้น และเป็นค่าหลักที่ใช้บอกคุณภาพ
+                                  โปรตีนในปัจจุบัน ที่คิดจากการดูซึมกรดอะมิโนต่างๆในลำไส้เล็ก เทียบ ปริมาณกรดอะมืโนืที่ดูดซึมได้ กับ กรดอะมิโนที่ร่างกายต้องการ</li>
+                            </ul>
+                            <h5>ช่วยควบคุมน้ำหนักได้</h5>
+                            <p>
+                              เวย์โปรตีนช่วยคุมความอยากอาหาร และของหวานได้ดี อย่างแรกเพราะรสชาติต่างๆที่ทำออกมา สามารถแทนของหวานได้
+                              แต่ไม่ต้องรับ แป้ง หรือน้ำตาลส่วนเกิน เป็นแหล่งสารอาหาร และพลังงานที่มีคุณภาพกว่าของหวานมาก
+                              <br></br>
+                              สารอาหารประเภทโปรตีนยังทำให้ร่างกานรู้สึกอิ่มได้นานกว่าสารอาหารประเภทแป้ง ทำให้มีส่วนช่วยในการควนคุมน้ำหนักได้
+                              และการทานโปรตีนที่สูง อาจส่งผลให้ร่างกายมีอัตราการเผาผลาญที่สูงขึ้น โดยเฉพาะเมื่อควบคู่กับการออกกำลังกาย
+                            </p>
+                            <h5>เป็นอาหารเสริมที่ไม่มีอันตราย</h5>
+                            <p>
+                              เวย์โปรตีนเป็นอาหารเสริมที่มีงานวิจัยรองรับมากเป็นอันดับต้นๆ และถูกใช้มากเป็นเวลาหลายสิบปี โดยที่ยังไม่พบอันตราย
+                              หรือผลข้างเคียงของการทานเวย์โปรตีน สามารถใช้ได้ทุกเพศ ทุกวัย และสามารถทานเสริมกับอาหารหลักได้ โดยไม่จำกัดแค่
+                              นักกีฬา หรือคนที่ออกกำลังกายเท่านั้น
+                              <br></br>
+                              เวย์โปรตีน จึงเป็นอาหารเสริมพื้นฐาน ที่ควรเลือกใช้ ไม่ว่าเป้าหมายของคุณจะเป็นอะไรก็ตาม
+                            </p>
+                        </div>
+                        <!-- direction -->
+                        <div class="swiper-slide pd-direction">
+                            <h4>Directions</h4>
+                            <img src="assets/img/baam-directions.png">
+                        </div>
+                        <!-- storage -->
+                        <div class="swiper-slide pd-storage">
+                            <h4>Storage</h4>
+                            <ul>
+                                <li>เก็บในที่ที่แห้ง และ เย็น (ไม่เกิน 25 - 30 °C) และไม่โดนแสงแดด</li>
+                                <li>เมื่อเปิดแล้ว ต้องปิดให้สนิททุกครั้ง</li>
+                                <li>ล้างมือให้สะอาด และเช็ดมือให้แห้งทุกครั้ง ก่อนตักผง</li>
+                                <li>หมั่นเขย่าเมื่อตั้งทิ้งไว้เป็นเวลานาน เพื่อป้องกันการแยกชั้น และลดโอกาสการจับตัวกันเป็นก้อนของผง</li>
+                            </ul>
+                        </div>
+                        <!-- cautions -->
+                        <div class="swiper-slide pd-cautions">
+                            <h4>Cautions</h4>
+                            <p>Optional</p>
+                        </div>
+                        <!-- q & a -->
+                        <div class="swiper-slide pd-qa">
+                            <!-- show 4 Q & A -->
+                            <h4>Q & A</h4>
+                            <ion-list>
+                                <div class="qa-main-wrap">
+                                    <div class="qa-main">
+                                        <span class="q-icon">Q</span>
+                                        <p class="q-title">What is the difference between whey A and whey B?</p>
+                                    </div>
+                                    <div class="qa-main">
+                                      <span class="a-icon">A</span>
+                                      <p>Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius mod tempor
+                                        incididut ut labore te nosrud exerci Ullamcanco labori snidi ut aliquip exa
+                                        ead commonde</p>
+                                    </div>
+                                </div>
+                                <div class="qa-main-wrap">
+                                    <div class="qa-main">
+                                        <span class="q-icon">Q</span>
+                                        <p class="q-title">What is the difference between whey A and whey B?</p>
+                                    </div>
+                                    <div class="qa-main">
+                                      <span class="a-icon">A</span>
+                                      <p>Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius mod tempor
+                                        incididut ut labore te nosrud exerci Ullamcanco labori snidi ut aliquip exa
+                                        ead commonde</p>
+                                    </div>
+                                </div>
+                                <div class="qa-main-wrap">
+                                    <div class="qa-main">
+                                        <span class="q-icon">Q</span>
+                                        <p class="q-title">What is the difference between whey A and whey B?</p>
+                                    </div>
+                                    <div class="qa-main">
+                                      <span class="a-icon">A</span>
+                                      <p>Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius mod tempor
+                                        incididut ut labore te nosrud exerci Ullamcanco labori snidi ut aliquip exa
+                                        ead commonde</p>
+                                    </div>
+                                </div>
+                                <div class="qa-main-wrap">
+                                    <div class="qa-main">
+                                        <span class="q-icon">Q</span>
+                                        <p class="q-title">What is the difference between whey A and whey B?</p>
+                                    </div>
+                                    <div class="qa-main">
+                                      <span class="a-icon">A</span>
+                                      <p>Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius mod tempor
+                                        incididut ut labore te nosrud exerci Ullamcanco labori snidi ut aliquip exa
+                                        ead commonde</p>
+                                    </div>
+                                </div>
+                            </ion-list>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="line-break"></div>
+            <!-- bottom detail section -->
+            <!-- recommended promo set section -->
+            <div class="p-title">Bundle Set</div>
+            <div class="slider-item pd-product-slider">
+                <div class="swiper-wrapper pd-product-slide">
+                    <div class="swiper-slide pd-product-container">
+                        <ion-img class="product-image" src="assets/img/product-mock4.png"></ion-img>
+                        <div class="product-info">
+                            <div class="title">Baam Mass V1</div>
+                            <div class="price-d">฿1,000<span class="price-o">฿2,000</span></div>
+                            <ion-buttons class="cart">
+                                <ion-button>
+                                    <img src="assets/icon/cart-mini-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                        </div>
+                    </div>
+                    <div class="swiper-slide pd-product-container">
+                        <ion-img class="product-image" src="assets/img/product-mock4.png"></ion-img>
+                        <div class="product-info">
+                            <div class="title">Baam Mass V1</div>
+                            <div class="price-d">฿1,000<span class="price-o">฿2,000</span></div>
+                            <ion-buttons class="cart">
+                                <ion-button>
+                                    <img src="assets/icon/cart-mini-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                        </div>
+                    </div>
+                    <div class="swiper-slide pd-product-container">
+                        <ion-img class="product-image" src="assets/img/product-mock4.png"></ion-img>
+                        <div class="product-info">
+                            <div class="title">Baam Mass V1</div>
+                            <div class="price-d">฿1,000<span class="price-o">฿2,000</span></div>
+                            <ion-buttons class="cart">
+                                <ion-button>
+                                    <img src="assets/icon/cart-mini-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                        </div>
+                    </div>
+                    <div class="swiper-slide pd-product-container">
+                        <ion-img class="product-image" src="assets/img/product-mock4.png"></ion-img>
+                        <div class="product-info">
+                            <div class="title">Baam Mass V1</div>
+                            <div class="price-d">฿1,000<span class="price-o">฿2,000</span></div>
+                            <ion-buttons class="cart">
+                                <ion-button>
+                                    <img src="assets/icon/cart-mini-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="line-break"></div>
+            <!-- review section -->
+            <div class="pd-review">
+                <div class="review-heading-wrap">
+                    <div class="re-flex">
+                        <div class="t-title">Customer Review</div>
+                        <div class="re-rate">
+                            <label>★★★★★</label><span class="re-rate-total">4/5</span><span class="re-count">(200 Reviews)</span>
+                        </div>
+                    </div>
+                    <ion-buttons class="re-write">
+                        <ion-button class="re-write-btn">Write Review</ion-button>
+                    </ion-buttons>
+                </div>
+                <!-- show max 4 reviews -->
+                <ion-list>
+                    <ion-item>
+                        <ion-avatar class="img-content" slot="start">
+                            <img src="assets/img/profile-placeholder.png">
+                        </ion-avatar>
+                        <div class="re-right-content">
+                            <ion-buttons>
+                                <ion-button class="like">0</ion-button>
+                            </ion-buttons>
+                            <div class="name">Barack Obama</div>
+                            <div class="rate">★★★★★</div>
+                            <div class="sub-info">
+                                <span>12 March 2022</span> |
+                                <span class="verify"><img src="assets/icon/verify-icon.svg"> Verified Buyer</span>
+                            </div>
+                            <div class="flavor">Vanilla Milkshake</div>
+                            <p class="description">Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius
+                              mod tempor incididut ut labore te dfdf dfsdfdf
+                            </p>
+                            <div class="img-vdo-container">
+                                <ul>
+                                    <li>
+                                        <ion-button class="play-btn">
+                                            <img src="assets/icon/play-icon.svg">
+                                        </ion-button>
+                                        <img src="https://dummyimage.com/360x640/333/aaa">
+                                    </li>
+                                    <li>
+                                        <ion-button class="play-btn">
+                                            <img src="assets/icon/play-icon.svg">
+                                        </ion-button>
+                                        <img src="assets/img/place-holder3.png">
+                                    </li>
+                                    <li>
+                                        <img src="assets/img/place-holder3.png">
+                                    </li>
+                                    <li>
+                                        <img src="assets/img/place-holder3.png">
+                                    </li>
+                                    <li>
+                                        <img src="assets/img/place-holder3.png">
+                                    </li>
+                                    <li>
+                                        <img src="assets/img/place-holder3.png">
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bottom-sub-info">
+                                <span>Order ID: 0123456</span> |
+                                <span>Product 1 of 2</span><!-- ชิ้นที่ 1 จาก 2 -->
+                            </div>
+                        </div>
+                    </ion-item>
+                    <ion-item>
+                        <ion-avatar class="img-content" slot="start">
+                            <img src="assets/img/profile-placeholder.png">
+                        </ion-avatar>
+                        <div class="re-right-content">
+                            <ion-buttons>
+                                <ion-button class="like">0</ion-button>
+                            </ion-buttons>
+                            <div class="name">Onitsuka Tiger</div>
+                            <div class="rate">★★★★★</div>
+                            <div class="sub-info">
+                                <span>12 March 2022</span>
+                            </div>
+                            <p class="description">Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius
+                              mod tempor incididut ut labore te dfdf dfsdfdf
+                            </p>
+                            <div class="bottom-sub-info">   
+                            </div>
+                        </div>
+                    </ion-item>
+                    <ion-item>
+                        <ion-avatar class="img-content" slot="start">
+                            <img src="assets/img/profile-placeholder.png">
+                        </ion-avatar>
+                        <div class="re-right-content">
+                            <ion-buttons>
+                                <ion-button class="like-active">3</ion-button>
+                            </ion-buttons>
+                            <div class="name">Steve Jobs</div>
+                            <div class="rate">★★★★★</div>
+                            <div class="sub-info">
+                                <span>12 March 2022</span>
+                                <span class="verify"><img src="assets/icon/verify-icon.svg"> Verified Buyer</span>
+                            </div>
+                            <p class="description">Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius
+                              mod tempor incididut ut labore te dfdf dfsdfdf
+                            </p>
+                            <div class="bottom-sub-info">
+                                <span>Order ID: 0123456</span>
+                            </div>
+                        </div>
+                    </ion-item>
+                    <ion-item>
+                        <ion-avatar class="img-content" slot="start">
+                            <img src="assets/img/profile-placeholder.png">
+                        </ion-avatar>
+                        <div class="re-right-content">
+                            <ion-buttons>
+                                <ion-button class="like-active">3</ion-button>
+                            </ion-buttons>
+                            <div class="name">Steve Jobs</div>
+                            <div class="rate">★★★★★</div>
+                            <div class="sub-info">
+                                <span>12 March 2022</span> |
+                                <span class="verify"><img src="assets/icon/verify-icon.svg"> Verified Buyer</span>
+                            </div>
+                            <div class="flavor">Vanilla Milkshake</div>
+                            <p class="description">Lorem ipsum dolor sit met, consecterur adipiscing elit, ed Do eius
+                              mod tempor incididut ut labore te dfdf dfsdfdf
+                            </p>
+                            <div class="bottom-sub-info">
+                                <span>Order ID: 0123456</span> |
+                                <span>Product 1 of 2</span><!-- ชิ้นที่ 2 จาก 2 -->
+                            </div>
+                        </div>
+                    </ion-item>
+                </ion-list>
+                <ion-buttons class="sm-btn-wrap">
+                    <ion-button class="sm-btn">See More</ion-button>
+                </ion-buttons>
+            </div>
+        </ion-content>
+        <!-- bottom fixed tab -->
+        <ion-footer class="footer-menu-common">
+            <div class="pd-noti-float">
+                <span class="noti-text"><img src="assets/icon/mini-noti-icon.svg"> This product was last placed 2 minutes ago from Nonthaburi</span>
+            </div>
+            <ion-toolbar class="menu-bar-wrap">
+                <ion-buttons class="menu-btn">
+                    <ion-button class="favorite-btn s-inactive"></ion-button>
+                    <ion-button id="open-cart-modal" class="main-footer-btn active">Add to Cart</ion-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-footer>
+
+        <!-- Shopping Cart Modal -->
+        <ion-modal id="cart-modal" trigger="open-cart-modal">
+            <div class="qcart-content-wrap">
+                <ion-list class="qcart-content">
+                    <div class="position-wrap">
+                        <!-- top section -->
+                        <div class="qcart-top-info-wrap">
+                            <ion-img id="modal-product-img" class="product-img" src="assets/img/product-mock3.png"></ion-img>
+                            <ion-buttons class="qcart-closing-btn">
+                                <ion-button onclick="document.getElementById('cart-modal').dismiss()">
+                                    <img src="assets/icon/closing-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                            <div class="qcart-info-right">
+                                <span id="modal-product-title" class="qcart-title">Baam My Whey Protein</span>
+                                <p id="modal-product-desc" class="qcart-des">Premium whey protein for muscle growth</p>
+                                <div class="price-d">฿<span id="modal-product-price">1,250</span> <span class="price-o">฿<span id="modal-product-original-price">1,699</span></span></div>
+                                <div class="qcart-points">
+                                    <img src="assets/icon/clear-point-icon.svg"/><span id="modal-product-points" class="point">200</span>
+                                </div>
+                                <a href="#" class="qcart-lm">Learn More ></a>
+                            </div>
+                        </div>
+                        <!-- mid and bottom section wrap -->
+                        <div class="qcart-exp">EXP:20/2026</div>
+                        <div class="qcart-mid-wrap">
+                            <!-- mid section -->
+                            <div class="qcart-selector-wrap">
+                                <div class="qcart-selector">
+                                    <div class="qcart-heading"> Size <span class="select-num"> (Select 1)</span></div>
+                                    <ion-buttons class="selector-btn-wrap size-selector">
+                                        <ion-button class="selector-btn n-select" data-size="sample">Sample <img class="flash" src="assets/icon/mnf.svg"></ion-button>
+                                        <ion-button class="selector-btn n-select" data-size="250g">250g</ion-button>
+                                        <ion-button class="selector-btn select" data-size="1lb">1lb <img class="flash" src="assets/icon/mnf.svg"></ion-button>
+                                        <ion-button class="selector-btn disable" data-size="3lb">3lb <img class="flash" src="assets/icon/mnf.svg"></ion-button>
+                                        <ion-button class="selector-btn n-select" data-size="5lb">5lb</ion-button>
+                                        <ion-button class="selector-btn n-select" data-size="10lb">10lb</ion-button>
+                                    </ion-buttons>
+                                </div>
+                                <div class="qcart-selector">
+                                    <div class="qcart-heading">Flavor / Selections <span class="select-num"> (Select 1)</span></div>
+                                    <ion-buttons class="selector-btn-wrap flavor-selector">
+                                        <ion-button class="selector-btn n-select" data-flavor="chocolate">Chocolate</ion-button>
+                                        <ion-button class="selector-btn n-select" data-flavor="matcha">Matcha Green Tea</ion-button>
+                                        <ion-button class="selector-btn select" data-flavor="vanilla">Vanilla</ion-button>
+                                        <ion-button class="selector-btn disable" data-flavor="cafe-mocha">Cafe Mocha</ion-button>
+                                        <ion-button class="selector-btn n-select" data-flavor="orange-yuzu">Orange Yuzu</ion-button>
+                                    </ion-buttons>
+                                </div>
+                            </div>
+                            <!-- bottom section -->
+                            <ion-footer class="qcart-confirm-footer">
+                                <div class="scroll-arrow-wrap" id="scrollable-arrow">
+                                    <img src="assets/icon/arrow-down-icon.svg">
+                                </div>
+                                <div class="qcart-confirm" lines="none">
+                                    <div class="qcart-qty-wrap">
+                                        <p class="qty-left">Quantity</p>
+                                        <div class="qty-right">
+                                            <ion-button class="qcart-btn-qty" id="modal-qty-minus">
+                                                <img src="assets/icon/subtract-icon.svg">
+                                            </ion-button>
+                                            <span class="quickcart-text-qty" id="modal-quantity">1</span>
+                                            <ion-button class="qcart-btn-qty" id="modal-qty-plus">
+                                                <img src="assets/icon/add-icon.svg">
+                                            </ion-button>
+                                        </div>
+                                    </div>
+                                    <ion-buttons class="qcart-mix-btn-wrap">
+                                        <ion-button slot="start" class="qcart-btn add" id="modal-add-to-cart">Add to Cart</ion-button>
+                                        <ion-button class="qcart-btn buy" id="modal-buy-now">Buy Now</ion-button>
+                                    </ion-buttons>
+                                </div>
+                            </ion-footer>
+                        </div>
+                    </div>
+                </ion-list>
+            </div>
+        </ion-modal>
+
+        <!-- View Cart Modal -->
+        <ion-modal id="view-cart-modal" trigger="open-view-cart-modal">
+            <div class="qcart-content-wrap">
+                <ion-list class="qcart-content">
+                    <div class="position-wrap">
+                        <!-- Header -->
+                        <div class="qcart-top-info-wrap" style="border-bottom: 1px solid #eee; padding-bottom: 15px;">
+                            <ion-buttons class="qcart-closing-btn">
+                                <ion-button onclick="document.getElementById('view-cart-modal').dismiss()">
+                                    <img src="assets/icon/closing-icon.svg">
+                                </ion-button>
+                            </ion-buttons>
+                            <div style="padding: 20px; text-align: center;">
+                                <h2 style="margin: 0; font-size: 24px; color: #333;">🛒 Shopping Cart</h2>
+                                <p style="margin: 5px 0 0 0; color: #666;" id="cart-item-count">0 items</p>
+                            </div>
+                        </div>
+
+                        <!-- Add More Products Section -->
+                        <div id="add-more-section" style="padding: 20px; border-bottom: 2px solid #eee;">
+                            <button id="toggle-add-product" style="
+                                width: 100%;
+                                padding: 12px;
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                color: white;
+                                border: none;
+                                border-radius: 8px;
+                                font-size: 16px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 8px;
+                            ">
+                                <span style="font-size: 20px;">+</span> Add More Products
+                            </button>
+                            
+                            <!-- Product Selection (Hidden by default) -->
+                            <div id="product-selection-panel" style="display: none; margin-top: 15px;">
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 12px;">
+                                    <!-- Current Product Info -->
+                                    <div style="display: flex; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+                                        <img id="quick-add-img" src="assets/img/product-mock3.png" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                                        <div>
+                                            <h4 id="quick-add-name" style="margin: 0 0 5px 0; font-size: 14px; color: #333;">Baam 100% My Whey</h4>
+                                            <p style="margin: 0; color: #e91e63; font-weight: 700;">฿<span id="quick-add-price">1,250</span></p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Size Selection -->
+                                    <div style="margin-bottom: 15px;">
+                                        <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #333;">Size</div>
+                                        <div class="quick-add-size-selector" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                            <button class="size-btn" data-size="sample" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">Sample</button>
+                                            <button class="size-btn" data-size="250g" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">250g</button>
+                                            <button class="size-btn active" data-size="1lb" style="padding: 8px 12px; border: 2px solid #667eea; background: #667eea; color: white; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">1lb</button>
+                                            <button class="size-btn" data-size="5lb" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">5lb</button>
+                                            <button class="size-btn" data-size="10lb" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">10lb</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Flavor Selection -->
+                                    <div style="margin-bottom: 15px;">
+                                        <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #333;">Flavor</div>
+                                        <div class="quick-add-flavor-selector" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                            <button class="flavor-btn" data-flavor="chocolate" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">Chocolate</button>
+                                            <button class="flavor-btn" data-flavor="matcha" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">Matcha</button>
+                                            <button class="flavor-btn active" data-flavor="vanilla" style="padding: 8px 12px; border: 2px solid #667eea; background: #667eea; color: white; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Vanilla</button>
+                                            <button class="flavor-btn" data-flavor="orange-yuzu" style="padding: 8px 12px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px;">Orange Yuzu</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Quantity Selection -->
+                                    <div style="margin-bottom: 15px;">
+                                        <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #333;">Quantity</div>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <button id="quick-qty-minus" style="width: 36px; height: 36px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: 700;">−</button>
+                                            <span id="quick-quantity" style="font-size: 16px; font-weight: 700; min-width: 30px; text-align: center;">1</span>
+                                            <button id="quick-qty-plus" style="width: 36px; height: 36px; border: 2px solid #667eea; background: #667eea; color: white; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: 700;">+</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Add Button -->
+                                    <button id="quick-add-to-cart-btn" style="
+                                        width: 100%;
+                                        padding: 12px;
+                                        background: #27ae60;
+                                        color: white;
+                                        border: none;
+                                        border-radius: 8px;
+                                        font-size: 15px;
+                                        font-weight: 600;
+                                        cursor: pointer;
+                                    ">
+                                        ✓ Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Items List -->
+                        <div id="cart-items-container" style="padding: 20px; max-height: 300px; overflow-y: auto;">
+                            <!-- Items will be inserted here -->
+                        </div>
+
+                        <!-- Cart Summary -->
+                        <ion-footer class="qcart-confirm-footer">
+                            <div class="qcart-confirm" lines="none" style="padding: 20px;">
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <span style="color: #666;">Subtotal:</span>
+                                        <span style="font-weight: 600; color: #333;">฿<span id="cart-subtotal">0</span></span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <span style="color: #666;">Shipping:</span>
+                                        <span style="color: #27ae60; font-weight: 600;" id="cart-shipping">FREE</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 2px solid #ddd;">
+                                        <span style="font-size: 18px; font-weight: 700;">Total:</span>
+                                        <span style="font-size: 20px; font-weight: 700; color: #e91e63;">฿<span id="cart-total">0</span></span>
+                                    </div>
+                                </div>
+                                <ion-buttons class="qcart-mix-btn-wrap">
+                                    <ion-button class="qcart-btn buy" id="checkout-btn" style="width: 100%;">Proceed to Checkout</ion-button>
+                                </ion-buttons>
+                                <ion-button fill="clear" style="width: 100%; margin-top: 10px; color: #e74c3c;" id="clear-cart-btn">
+                                    Clear Cart
+                                </ion-button>
+                            </div>
+                        </ion-footer>
+                    </div>
+                </ion-list>
+            </div>
+        </ion-modal>
+    </ion-app>
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+      var slider = new Swiper(".slider-item", {
+            slidesPerView: "auto",
+            spaceBetween: 0,
+        });
+
+      // Product Detail Page with API Integration
+      let currentProduct = null;
+      let selectedVariant = {
+          sizeId: null,
+          flavorId: null,
+          quantity: 1
+      };
+
+      // Load product from API
+      async function loadProduct() {
+          try {
+              const result = await ProductsAPI.getById(1);
+              if (result.success) {
+                  currentProduct = result.data;
+                  console.log('Product loaded:', currentProduct);
+              }
+          } catch (error) {
+              console.error('Failed to load product:', error);
+              CartUI.showNotification('Failed to load product details', 'error');
+          }
+      }
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', async () => {
+          console.log('🚀 Page loaded, initializing...');
+          
+          // Test API connection
+          try {
+              const healthCheck = await fetch('http://localhost:3002/health');
+              const health = await healthCheck.json();
+              console.log('✅ API is running:', health);
+          } catch (error) {
+              console.error('❌ API is NOT running! Please start the API server:', error);
+              CartUI.showNotification('⚠️ API server not running! Please start it.', 'error');
+          }
+          
+          await loadProduct();
+          
+          // Load cart count on page load
+          try {
+              const cartResult = await CartAPI.get();
+              if (cartResult.success) {
+                  console.log('🛒 Current cart:', cartResult.data);
+                  CartUI.updateBadge(cartResult.data.cart.itemCount);
+              }
+          } catch (error) {
+              console.error('❌ Failed to load cart count:', error);
+          }
+
+          // Setup modal
+          const modal = document.getElementById('cart-modal');
+          modal.initialBreakpoint = 0.85;
+          modal.breakpoints = [0, 0.85];
+
+          // Modal quantity controls
+          let modalQuantity = 1;
+          let modalSelectedSize = '1lb';
+          let modalSelectedFlavor = 'vanilla';
+
+          document.getElementById('modal-qty-minus').addEventListener('click', () => {
+              if (modalQuantity > 1) {
+                  modalQuantity--;
+                  document.getElementById('modal-quantity').textContent = modalQuantity;
+              }
+          });
+
+          document.getElementById('modal-qty-plus').addEventListener('click', () => {
+              modalQuantity++;
+              document.getElementById('modal-quantity').textContent = modalQuantity;
+          });
+
+          // Size selection in modal
+          document.querySelectorAll('.size-selector .selector-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                  if (!this.classList.contains('disable')) {
+                      document.querySelectorAll('.size-selector .selector-btn').forEach(b => {
+                          b.classList.remove('select');
+                          b.classList.add('n-select');
+                      });
+                      this.classList.remove('n-select');
+                      this.classList.add('select');
+                      modalSelectedSize = this.getAttribute('data-size');
+                  }
+              });
+          });
+
+          // Flavor selection in modal
+          document.querySelectorAll('.flavor-selector .selector-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                  if (!this.classList.contains('disable')) {
+                      document.querySelectorAll('.flavor-selector .selector-btn').forEach(b => {
+                          b.classList.remove('select');
+                          b.classList.add('n-select');
+                      });
+                      this.classList.remove('n-select');
+                      this.classList.add('select');
+                      modalSelectedFlavor = this.getAttribute('data-flavor');
+                  }
+              });
+          });
+
+          // Modal Add to Cart button
+          document.getElementById('modal-add-to-cart').addEventListener('click', async () => {
+              console.log('🛒 Add to Cart button clicked!');
+              
+              if (!currentProduct) {
+                  console.error('❌ No product loaded');
+                  CartUI.showNotification('Product information not loaded', 'error');
+                  return;
+              }
+
+              console.log('📦 Modal values:', {
+                  quantity: modalQuantity,
+                  size: modalSelectedSize,
+                  flavor: modalSelectedFlavor
+              });
+
+              const cartItem = {
+                  productId: currentProduct.id,
+                  name: currentProduct.name,
+                  price: currentProduct.price,
+                  quantity: modalQuantity,
+                  sizeId: modalSelectedSize,
+                  flavorId: modalSelectedFlavor,
+                  image: currentProduct.images[0]
+              };
+
+              console.log('🚀 Sending to API:', cartItem);
+              console.log('🌐 API URL:', 'http://localhost:3002/api/cart/add');
+
+              try {
+                  const result = await CartAPI.add(cartItem);
+                  console.log('✅ Cart API response:', result);
+                  
+                  if (result.success) {
+                      CartUI.showNotification('✅ Added to cart successfully!');
+                      CartUI.updateBadge(result.data.cart.itemCount);
+                      modal.dismiss();
+                      
+                      // Reset modal
+                      modalQuantity = 1;
+                      modalSelectedSize = '1lb';
+                      modalSelectedFlavor = 'vanilla';
+                      document.getElementById('modal-quantity').textContent = '1';
+                      
+                      // Reset button selections
+                      document.querySelectorAll('.size-selector .selector-btn').forEach(b => {
+                          b.classList.remove('select');
+                          b.classList.add('n-select');
+                          if (b.getAttribute('data-size') === '1lb') {
+                              b.classList.remove('n-select');
+                              b.classList.add('select');
+                          }
+                      });
+                      document.querySelectorAll('.flavor-selector .selector-btn').forEach(b => {
+                          b.classList.remove('select');
+                          b.classList.add('n-select');
+                          if (b.getAttribute('data-flavor') === 'vanilla') {
+                              b.classList.remove('n-select');
+                              b.classList.add('select');
+                          }
+                      });
+                  }
+              } catch (error) {
+                  console.error('Cart API error:', error);
+                  CartUI.showNotification('❌ Failed to add to cart: ' + error.message, 'error');
+              }
+          });
+
+          // Modal Buy Now button
+          document.getElementById('modal-buy-now').addEventListener('click', async () => {
+              if (!currentProduct) {
+                  CartUI.showNotification('Product information not loaded', 'error');
+                  return;
+              }
+
+              const cartItem = {
+                  productId: currentProduct.id,
+                  name: currentProduct.name,
+                  price: currentProduct.price,
+                  quantity: modalQuantity,
+                  sizeId: modalSelectedSize,
+                  flavorId: modalSelectedFlavor,
+                  image: currentProduct.images[0]
+              };
+
+              try {
+                  const result = await CartAPI.add(cartItem);
+                  if (result.success) {
+                      CartUI.showNotification('🛒 Proceeding to checkout...');
+                      CartUI.updateBadge(result.data.cart.itemCount);
+                      modal.dismiss();
+                      
+                      setTimeout(() => {
+                          alert('Checkout page coming soon!\n\nOrder Summary:\n' +
+                                `Product: ${cartItem.name}\n` +
+                                `Price: ฿${cartItem.price}\n` +
+                                `Quantity: ${cartItem.quantity}\n` +
+                                `Size: ${cartItem.sizeId}\n` +
+                                `Flavor: ${cartItem.flavorId}`);
+                      }, 500);
+                  }
+              } catch (error) {
+                  CartUI.showNotification('❌ Failed to process: ' + error.message, 'error');
+              }
+          });
+
+          // View Cart Modal Setup
+          const viewCartModal = document.getElementById('view-cart-modal');
+          viewCartModal.initialBreakpoint = 0.95;
+          viewCartModal.breakpoints = [0, 0.95];
+
+          // Function to render cart items
+          async function renderCartItems() {
+              try {
+                  const result = await CartAPI.get();
+                  if (result.success) {
+                      const cart = result.data.cart;
+                      const container = document.getElementById('cart-items-container');
+                      
+                      // Update counts and totals
+                      document.getElementById('cart-item-count').textContent = `${cart.itemCount} item${cart.itemCount !== 1 ? 's' : ''}`;
+                      document.getElementById('cart-subtotal').textContent = cart.subtotal.toFixed(2);
+                      
+                      // Calculate shipping
+                      const shippingFee = cart.subtotal >= 1500 ? 0 : 50;
+                      document.getElementById('cart-shipping').innerHTML = shippingFee === 0 ? 
+                          '<span style="color: #27ae60;">FREE</span>' : 
+                          `฿${shippingFee}`;
+                      
+                      const total = cart.subtotal + shippingFee;
+                      document.getElementById('cart-total').textContent = total.toFixed(2);
+                      
+                      // Render items
+                      if (cart.items.length === 0) {
+                          container.innerHTML = `
+                              <div style="text-align: center; padding: 40px 20px; color: #999;">
+                                  <div style="font-size: 64px; margin-bottom: 20px;">🛒</div>
+                                  <p style="font-size: 18px; color: #666;">Your cart is empty</p>
+                                  <p style="font-size: 14px; margin-top: 10px;">Add some products to get started!</p>
+                              </div>
+                          `;
+                      } else {
+                          container.innerHTML = cart.items.map(item => `
+                              <div class="cart-item" data-item-id="${item.id}" style="
+                                  background: white;
+                                  border: 1px solid #eee;
+                                  border-radius: 12px;
+                                  padding: 15px;
+                                  margin-bottom: 15px;
+                                  display: flex;
+                                  gap: 15px;
+                              ">
+                                  <img src="${item.image}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                                  <div style="flex: 1;">
+                                      <h4 style="margin: 0 0 5px 0; font-size: 16px; color: #333;">${item.name}</h4>
+                                      <p style="margin: 0; font-size: 13px; color: #666;">
+                                          Size: ${item.sizeId} | Flavor: ${item.flavorId}
+                                      </p>
+                                      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                                          <div style="display: flex; align-items: center; gap: 10px;">
+                                              <button class="qty-minus" data-item-id="${item.id}" style="
+                                                  background: #f0f0f0;
+                                                  border: none;
+                                                  width: 28px;
+                                                  height: 28px;
+                                                  border-radius: 6px;
+                                                  cursor: pointer;
+                                                  font-size: 18px;
+                                                  line-height: 1;
+                                              ">−</button>
+                                              <span style="font-weight: 600; min-width: 30px; text-align: center;">${item.quantity}</span>
+                                              <button class="qty-plus" data-item-id="${item.id}" style="
+                                                  background: #667eea;
+                                                  color: white;
+                                                  border: none;
+                                                  width: 28px;
+                                                  height: 28px;
+                                                  border-radius: 6px;
+                                                  cursor: pointer;
+                                                  font-size: 18px;
+                                                  line-height: 1;
+                                              ">+</button>
+                                          </div>
+                                          <div style="text-align: right;">
+                                              <div style="font-size: 16px; font-weight: 700; color: #e91e63;">฿${(item.price * item.quantity).toFixed(2)}</div>
+                                              <button class="remove-item" data-item-id="${item.id}" style="
+                                                  background: none;
+                                                  border: none;
+                                                  color: #e74c3c;
+                                                  font-size: 12px;
+                                                  cursor: pointer;
+                                                  text-decoration: underline;
+                                                  margin-top: 5px;
+                                              ">Remove</button>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          `).join('');
+                          
+                          // Add event listeners to quantity buttons
+                          container.querySelectorAll('.qty-plus').forEach(btn => {
+                              btn.addEventListener('click', async () => {
+                                  const itemId = btn.getAttribute('data-item-id');
+                                  const item = cart.items.find(i => i.id === itemId);
+                                  if (item) {
+                                      await CartAPI.update(itemId, item.quantity + 1);
+                                      await renderCartItems();
+                                      await updateCartBadge();
+                                  }
+                              });
+                          });
+                          
+                          container.querySelectorAll('.qty-minus').forEach(btn => {
+                              btn.addEventListener('click', async () => {
+                                  const itemId = btn.getAttribute('data-item-id');
+                                  const item = cart.items.find(i => i.id === itemId);
+                                  if (item && item.quantity > 1) {
+                                      await CartAPI.update(itemId, item.quantity - 1);
+                                      await renderCartItems();
+                                      await updateCartBadge();
+                                  }
+                              });
+                          });
+                          
+                          container.querySelectorAll('.remove-item').forEach(btn => {
+                              btn.addEventListener('click', async () => {
+                                  const itemId = btn.getAttribute('data-item-id');
+                                  if (confirm('Remove this item from cart?')) {
+                                      await CartAPI.remove(itemId);
+                                      await renderCartItems();
+                                      await updateCartBadge();
+                                      CartUI.showNotification('Item removed from cart');
+                                  }
+                              });
+                          });
+                      }
+                  }
+              } catch (error) {
+                  console.error('Failed to render cart:', error);
+              }
+          }
+
+          // Update cart badge helper
+          async function updateCartBadge() {
+              try {
+                  const result = await CartAPI.get();
+                  if (result.success) {
+                      CartUI.updateBadge(result.data.cart.itemCount);
+                  }
+              } catch (error) {
+                  console.error('Failed to update badge:', error);
+              }
+          }
+
+          // Open cart modal handler
+          document.getElementById('open-view-cart-modal').addEventListener('click', async () => {
+              await renderCartItems();
+          });
+
+          // Checkout button
+          document.getElementById('checkout-btn').addEventListener('click', async () => {
+              const result = await CartAPI.get();
+              if (result.success && result.data.cart.itemCount > 0) {
+                  viewCartModal.dismiss();
+                  CartUI.showNotification('🛒 Proceeding to checkout...');
+                  setTimeout(() => {
+                      alert('Checkout page coming soon!\n\n' +
+                            `Items: ${result.data.cart.itemCount}\n` +
+                            `Total: ฿${result.data.cart.subtotal.toFixed(2)}`);
+                  }, 500);
+              } else {
+                  CartUI.showNotification('Your cart is empty', 'error');
+              }
+          });
+
+          // Clear cart button
+          document.getElementById('clear-cart-btn').addEventListener('click', async () => {
+              if (confirm('Are you sure you want to clear your cart?')) {
+                  await CartAPI.clear();
+                  await renderCartItems();
+                  await updateCartBadge();
+                  CartUI.showNotification('Cart cleared');
+              }
+          });
+
+          // Quick Add functionality in cart modal
+          let quickAddQuantity = 1;
+          let quickAddSize = '1lb';
+          let quickAddFlavor = 'vanilla';
+
+          // Toggle add product panel
+          document.getElementById('toggle-add-product').addEventListener('click', () => {
+              const panel = document.getElementById('product-selection-panel');
+              const btn = document.getElementById('toggle-add-product');
+              if (panel.style.display === 'none') {
+                  panel.style.display = 'block';
+                  btn.innerHTML = '<span style="font-size: 20px;">−</span> Hide Add Product';
+              } else {
+                  panel.style.display = 'none';
+                  btn.innerHTML = '<span style="font-size: 20px;">+</span> Add More Products';
+              }
+          });
+
+          // Size selection in quick add
+          document.querySelectorAll('.quick-add-size-selector .size-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                  document.querySelectorAll('.quick-add-size-selector .size-btn').forEach(b => {
+                      b.style.border = '2px solid #ddd';
+                      b.style.background = 'white';
+                      b.style.color = 'black';
+                      b.style.fontWeight = 'normal';
+                      b.classList.remove('active');
+                  });
+                  this.style.border = '2px solid #667eea';
+                  this.style.background = '#667eea';
+                  this.style.color = 'white';
+                  this.style.fontWeight = '600';
+                  this.classList.add('active');
+                  quickAddSize = this.getAttribute('data-size');
+              });
+          });
+
+          // Flavor selection in quick add
+          document.querySelectorAll('.quick-add-flavor-selector .flavor-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                  document.querySelectorAll('.quick-add-flavor-selector .flavor-btn').forEach(b => {
+                      b.style.border = '2px solid #ddd';
+                      b.style.background = 'white';
+                      b.style.color = 'black';
+                      b.style.fontWeight = 'normal';
+                      b.classList.remove('active');
+                  });
+                  this.style.border = '2px solid #667eea';
+                  this.style.background = '#667eea';
+                  this.style.color = 'white';
+                  this.style.fontWeight = '600';
+                  this.classList.add('active');
+                  quickAddFlavor = this.getAttribute('data-flavor');
+              });
+          });
+
+          // Quantity controls in quick add
+          document.getElementById('quick-qty-minus').addEventListener('click', () => {
+              if (quickAddQuantity > 1) {
+                  quickAddQuantity--;
+                  document.getElementById('quick-quantity').textContent = quickAddQuantity;
+              }
+          });
+
+          document.getElementById('quick-qty-plus').addEventListener('click', () => {
+              quickAddQuantity++;
+              document.getElementById('quick-quantity').textContent = quickAddQuantity;
+          });
+
+          // Quick add to cart button
+          document.getElementById('quick-add-to-cart-btn').addEventListener('click', async () => {
+              if (!currentProduct) {
+                  CartUI.showNotification('Product information not loaded', 'error');
+                  return;
+              }
+
+              const cartItem = {
+                  productId: currentProduct.id,
+                  name: currentProduct.name,
+                  price: currentProduct.price,
+                  quantity: quickAddQuantity,
+                  sizeId: quickAddSize,
+                  flavorId: quickAddFlavor,
+                  image: currentProduct.images[0]
+              };
+
+              try {
+                  const result = await CartAPI.add(cartItem);
+                  if (result.success) {
+                      CartUI.showNotification('✅ Added to cart!');
+                      CartUI.updateBadge(result.data.cart.itemCount);
+                      
+                      // Refresh cart display
+                      await renderCartItems();
+                      
+                      // Reset quantity
+                      quickAddQuantity = 1;
+                      document.getElementById('quick-quantity').textContent = '1';
+                      
+                      // Hide panel
+                      document.getElementById('product-selection-panel').style.display = 'none';
+                      document.getElementById('toggle-add-product').innerHTML = '<span style="font-size: 20px;">+</span> Add More Products';
+                  }
+              } catch (error) {
+                  CartUI.showNotification('❌ Failed to add: ' + error.message, 'error');
+              }
+          });
+      });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - FITWHEY</title>
+    <script src="assets/js/api.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-section h2::before {
+            content: "✓";
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .api-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .api-info h3 {
+            margin-bottom: 10px;
+        }
+        .endpoint {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FITWHEY API Integration Test</h1>
+        
+        <div class="api-info">
+            <h3>API Status: <span id="api-status" class="status offline">Checking...</span></h3>
+            <div class="endpoint">http://localhost:3002</div>
+        </div>
+
+        <div class="grid">
+            <!-- Products API -->
+            <div class="test-section">
+                <h2>Products API</h2>
+                <button onclick="testGetProducts()">Get All Products</button>
+                <button onclick="testGetProduct()">Get Product #1</button>
+                <button onclick="testCheckAvailability()">Check Availability</button>
+                <div id="products-result" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- Cart API -->
+            <div class="test-section">
+                <h2>Cart API</h2>
+                <button onclick="testAddToCart()">Add to Cart</button>
+                <button onclick="testGetCart()">Get Cart</button>
+                <button onclick="testUpdateCart()">Update Quantity</button>
+                <button onclick="testClearCart()">Clear Cart</button>
+                <div id="cart-result" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- Orders API -->
+            <div class="test-section">
+                <h2>Orders API</h2>
+                <button onclick="testCreateOrder()">Create Order</button>
+                <button onclick="testGetOrders()">Get Orders</button>
+                <div id="orders-result" class="result" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check API status
+        async function checkAPIStatus() {
+            try {
+                const response = await fetch('http://localhost:3002/health');
+                const data = await response.json();
+                const statusEl = document.getElementById('api-status');
+                
+                if (data.status === 'OK') {
+                    statusEl.textContent = 'Online ✓';
+                    statusEl.className = 'status online';
+                } else {
+                    throw new Error('API not responding');
+                }
+            } catch (error) {
+                const statusEl = document.getElementById('api-status');
+                statusEl.textContent = 'Offline ✗';
+                statusEl.className = 'status offline';
+            }
+        }
+
+        // Display result
+        function displayResult(elementId, data) {
+            const el = document.getElementById(elementId);
+            el.style.display = 'block';
+            el.textContent = JSON.stringify(data, null, 2);
+        }
+
+        // Products API Tests
+        async function testGetProducts() {
+            try {
+                const result = await ProductsAPI.getAll({ page: 1, limit: 10 });
+                displayResult('products-result', result);
+                CartUI.showNotification('✅ Products loaded successfully!');
+            } catch (error) {
+                displayResult('products-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to load products', 'error');
+            }
+        }
+
+        async function testGetProduct() {
+            try {
+                const result = await ProductsAPI.getById(1);
+                displayResult('products-result', result);
+                CartUI.showNotification('✅ Product details loaded!');
+            } catch (error) {
+                displayResult('products-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to load product', 'error');
+            }
+        }
+
+        async function testCheckAvailability() {
+            try {
+                const result = await ProductsAPI.checkAvailability({
+                    productId: 1,
+                    sizeId: '1lb',
+                    flavorId: 'vanilla',
+                    quantity: 1
+                });
+                displayResult('products-result', result);
+                CartUI.showNotification('✅ Availability checked!');
+            } catch (error) {
+                displayResult('products-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to check availability', 'error');
+            }
+        }
+
+        // Cart API Tests
+        async function testAddToCart() {
+            try {
+                const result = await CartAPI.add({
+                    productId: 1,
+                    name: "Baam 100% My Whey",
+                    price: 1250,
+                    quantity: 1,
+                    sizeId: "1lb",
+                    flavorId: "vanilla",
+                    image: "/assets/img/product-mock3.png"
+                });
+                displayResult('cart-result', result);
+                CartUI.showNotification('✅ Added to cart!');
+                CartUI.updateBadge(result.data.cart.itemCount);
+            } catch (error) {
+                displayResult('cart-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to add to cart', 'error');
+            }
+        }
+
+        async function testGetCart() {
+            try {
+                const result = await CartAPI.get();
+                displayResult('cart-result', result);
+                CartUI.showNotification('✅ Cart loaded!');
+            } catch (error) {
+                displayResult('cart-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to load cart', 'error');
+            }
+        }
+
+        async function testUpdateCart() {
+            try {
+                const cart = await CartAPI.get();
+                if (cart.data.cart.items.length > 0) {
+                    const firstItem = cart.data.cart.items[0];
+                    const result = await CartAPI.update(firstItem.id, firstItem.quantity + 1);
+                    displayResult('cart-result', result);
+                    CartUI.showNotification('✅ Cart updated!');
+                } else {
+                    CartUI.showNotification('⚠️ Cart is empty. Add items first!', 'error');
+                }
+            } catch (error) {
+                displayResult('cart-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to update cart', 'error');
+            }
+        }
+
+        async function testClearCart() {
+            try {
+                const result = await CartAPI.clear();
+                displayResult('cart-result', result);
+                CartUI.showNotification('✅ Cart cleared!');
+                CartUI.updateBadge(0);
+            } catch (error) {
+                displayResult('cart-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to clear cart', 'error');
+            }
+        }
+
+        // Orders API Tests
+        async function testCreateOrder() {
+            try {
+                const result = await OrdersAPI.create({
+                    items: [{
+                        productId: 1,
+                        name: "Baam 100% My Whey",
+                        price: 1250,
+                        quantity: 2,
+                        sizeId: "1lb",
+                        flavorId: "vanilla"
+                    }],
+                    customer: {
+                        name: "John Doe",
+                        email: "john@example.com",
+                        phone: "0812345678"
+                    },
+                    shipping: {
+                        address: "123 Fitness Street",
+                        city: "Bangkok",
+                        postalCode: "10100",
+                        country: "Thailand"
+                    },
+                    paymentMethod: "credit_card",
+                    notes: "Please deliver in the morning"
+                });
+                displayResult('orders-result', result);
+                CartUI.showNotification('✅ Order created! Order #' + result.data.orderNumber);
+            } catch (error) {
+                displayResult('orders-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to create order', 'error');
+            }
+        }
+
+        async function testGetOrders() {
+            try {
+                const result = await OrdersAPI.getAll();
+                displayResult('orders-result', result);
+                CartUI.showNotification('✅ Orders loaded!');
+            } catch (error) {
+                displayResult('orders-result', { error: error.message });
+                CartUI.showNotification('❌ Failed to load orders', 'error');
+            }
+        }
+
+        // Initialize
+        checkAPIStatus();
+        setInterval(checkAPIStatus, 5000);
+    </script>
+</body>
+</html>
