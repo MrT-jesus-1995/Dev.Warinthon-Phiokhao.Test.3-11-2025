@@ -1,0 +1,52 @@
+# .gitignore - project root
+# Standard ignores for Node.js projects, OS files, editors and common build outputs
+
+# Node modules and package locks
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+pids/
+*.pid
+
+# Build output
+dist/
+build/
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Editor directories
+.vscode/
+.idea/
+.history/
+
+# Caches
+.cache/
+.sass-cache/
+.parcel-cache/
+
+# Framework specific
+.next/
+.nuxt/
+
+# Optional: ignore minified assets if they are generated
+/design/assets/js/*.min.js
+/design/assets/css/*.min.css
+
+# End of file
